@@ -1,0 +1,78 @@
+/* src/App.css */
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff; 
+}
+
+
+.header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  height: 36px;
+  width: 36px;
+}
+
+
+.main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;     
+  justify-content: center; 
+  text-align: center;
+}
+.title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+
+.bottom {
+  padding: 16px 20px 24px;
+}
+
+.gauges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+
+.gauge {
+  position: relative;
+  height: 160px;      
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.gauge-chart {
+  width: 100%;
+  height: 120px;      
+  position: relative;
+}
+
+
+.gauge-value {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+.gauge-label {
+  margin-top: 2px;
+  font-size: 14px;
+  opacity: 0.7;
+}
