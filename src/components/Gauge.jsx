@@ -4,9 +4,8 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-
-const NEEDLE_PIVOT_OFFSET_PX = 0;   
-const NEEDLE_LENGTH_K = 1.5;       
+const NEEDLE_PIVOT_OFFSET_PX = 0;
+const NEEDLE_LENGTH_K = 1.5;
 
 const GaugeGradientPlugin = {
   id: "gaugeGradient",
@@ -75,13 +74,11 @@ const GaugeNeedlePlugin = {
 
     const outerR = arc.outerRadius || 0;
 
-    
     const pivotOffsetPx = Number(opts?.needlePivotOffsetPx ?? NEEDLE_PIVOT_OFFSET_PX);
     const lenK = Math.max(0, Math.min(1, Number(opts?.needleLengthK ?? NEEDLE_LENGTH_K)));
     const cx = arc.x;
-    const cy = arc.y + pivotOffsetPx;     
+    const cy = arc.y + pivotOffsetPx;
     const needleLen = outerR * lenK;
-    
 
     ctx.save();
     ctx.translate(cx, cy);
@@ -119,33 +116,36 @@ export default function Gauge({
   cutout = "70%",
   showValue = true,
   className = "gauge",
-  needlePivotOffsetPx,     
-  needleLengthK,           
+  needlePivotOffsetPx,
+  needleLengthK,
 }) {
   const chartRef = useRef(null);
   const v = Math.max(0, Math.min(100, Math.round(value)));
 
-  const data = useMemo(() => ({
-    labels: ["Заполнено", "Пусто"],
-    datasets: [{ data: [0, 100], backgroundColor: [startColor, bgColor], borderWidth: 0, cutout }],
-  }), [cutout, startColor, bgColor]);
+  const data = useMemo(
+    () => ({
+      labels: ["Заполнено", "Пусто"],
+      datasets: [{ data: [0, 100], backgroundColor: [startColor, bgColor], borderWidth: 0, cutout }],
+    }),
+    [cutout, startColor, bgColor]
+  );
 
-  const options = useMemo(() => ({
-    responsive: true,
-    maintainAspectRatio: false,
-    rotation,
-    circumference,
-    plugins: {
-      legend: { display: false },
-      tooltip: { enabled: false },
-      gaugeGradient: { startColor, endColor, bgColor },
-      gaugeNeedle: {
-        rotation, circumference, needleColor, speedDegPerSec,
-        needlePivotOffsetPx, needleLengthK,
+  const options = useMemo(
+    () => ({
+      responsive: true,
+      maintainAspectRatio: false,
+      rotation,
+      circumference,
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false },
+        gaugeGradient: { startColor, endColor, bgColor },
+        gaugeNeedle: { rotation, circumference, needleColor, speedDegPerSec, needlePivotOffsetPx, needleLengthK },
       },
-    },
-    animation: false,
-  }), [bgColor, circumference, endColor, needleColor, rotation, speedDegPerSec, startColor, needlePivotOffsetPx, needleLengthK]);
+      animation: false,
+    }),
+    [bgColor, circumference, endColor, needleColor, rotation, speedDegPerSec, startColor, needlePivotOffsetPx, needleLengthK]
+  );
 
   useEffect(() => {
     const chart = chartRef.current;
